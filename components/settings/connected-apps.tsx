@@ -23,6 +23,7 @@ export function ConnectedApps() {
   const [connections, setConnections] = useState<Connection[] | null>(null)
   const [removing, setRemoving] = useState<string | null>(null)
   const [reloads, setReloads] = useState(0)
+  const [loadFailed, setLoadFailed] = useState(false)
   const address = useSyncExternalStore(noChanges, () => `${window.location.origin}/api/mcp`, () => "")
 
   useEffect(() => {
@@ -30,10 +31,16 @@ export function ConnectedApps() {
     fetch("/api/oauth/connections")
       .then(async (response) => {
         const data = await response.json().catch(() => ({}))
-        if (!cancelled) setConnections(response.ok ? data.connections ?? [] : [])
+        if (cancelled) return
+        if (response.ok) {
+          setLoadFailed(false)
+          setConnections(data.connections ?? [])
+        } else {
+          setLoadFailed(true)
+        }
       })
       .catch(() => {
-        if (!cancelled) setConnections([])
+        if (!cancelled) setLoadFailed(true)
       })
     return () => {
       cancelled = true
@@ -51,14 +58,20 @@ export function ConnectedApps() {
 
   const remove = async (connection: Connection) => {
     setRemoving(connection.client_id)
-    const response = await fetch("/api/oauth/connections", {
-      method: "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ client_id: connection.client_id }),
-    })
+    let ok = false
+    try {
+      const response = await fetch("/api/oauth/connections", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ client_id: connection.client_id }),
+      })
+      ok = response.ok
+    } catch {
+      ok = false
+    }
     setRemoving(null)
-    if (!response.ok) {
-      toast({ title: "Couldn't disconnect", description: "Try again.", variant: "destructive" })
+    if (!ok) {
+      toast({ title: "Couldn't disconnect", description: "Check your connection and try again.", variant: "destructive" })
       return
     }
     toast({ title: `Disconnected ${connection.client_name}` })
@@ -90,7 +103,21 @@ export function ConnectedApps() {
 
       <div className="mt-4 border-t pt-4">
         <p className="text-sm font-medium">Connected</p>
-        {connections === null ? (
+        {loadFailed && connections === null ? (
+          <div role="alert" className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+            <p>Couldn&apos;t load your connected apps. Check your connection and try again.</p>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setLoadFailed(false)
+                setReloads((count) => count + 1)
+              }}
+            >
+              Try again
+            </Button>
+          </div>
+        ) : connections === null ? (
           <p className="mt-2 inline-flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Loading</p>
         ) : connections.length === 0 ? (
           <p className="mt-2 text-sm text-muted-foreground">No apps yet.</p>

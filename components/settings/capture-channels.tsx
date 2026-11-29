@@ -19,33 +19,47 @@ export function CaptureChannels() {
   const { toast } = useToast()
   const [channels, setChannels] = useState<Channels | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
+  const [loadFailed, setLoadFailed] = useState(false)
+  const [reloads, setReloads] = useState(0)
 
   useEffect(() => {
     let cancelled = false
     fetch("/api/capture/channels")
       .then(async (response) => {
         const data = await response.json().catch(() => null)
-        if (!cancelled && response.ok && data) setChannels(data)
+        if (cancelled) return
+        if (response.ok && data) setChannels(data)
+        else setLoadFailed(true)
       })
       .catch(() => {
-        if (!cancelled) toast({ title: "Couldn't load capture settings", variant: "destructive" })
+        if (!cancelled) setLoadFailed(true)
       })
     return () => {
       cancelled = true
     }
-  }, [toast])
+  }, [reloads])
 
   const act = async (action: "reset_email" | "link_whatsapp" | "unlink_whatsapp") => {
     setBusy(action)
-    const response = await fetch("/api/capture/channels", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action }),
-    })
-    const data = await response.json().catch(() => null)
+    let response: Response | null = null
+    let data: (Channels & { error?: string }) | null = null
+    try {
+      response = await fetch("/api/capture/channels", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action }),
+      })
+      data = await response.json().catch(() => null)
+    } catch {
+      response = null
+    }
     setBusy(null)
-    if (!response.ok || !data) {
-      toast({ title: "That didn't work", description: data?.error ?? "Try again.", variant: "destructive" })
+    if (!response?.ok || !data) {
+      toast({
+        title: "That didn't work",
+        description: response ? (data?.error ?? "Try again.") : "Check your connection and try again.",
+        variant: "destructive",
+      })
       return
     }
     setChannels(data)
@@ -68,7 +82,21 @@ export function CaptureChannels() {
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">Forward an email or send a WhatsApp message, and it waits in Inbox for you to sort.</p>
 
-      {!channels ? (
+      {loadFailed && !channels ? (
+        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+          <p>Couldn&apos;t load your Inbox addresses. Check your connection and try again.</p>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setLoadFailed(false)
+              setReloads((count) => count + 1)
+            }}
+          >
+            Try again
+          </Button>
+        </div>
+      ) : !channels ? (
         <p className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Loading</p>
       ) : (
         <div className="mt-4 space-y-5">
