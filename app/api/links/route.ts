@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { neon } from "@/lib/neon-client"
 import { getUserFromSession } from "@/lib/auth"
+import { isHttpUrl } from "@/lib/web-url"
 
 const sql = neon(process.env.DATABASE_URL!)
 
@@ -33,6 +34,9 @@ export async function POST(request: NextRequest) {
 
     const body = await request.json()
     const { title, url, description, position, folder_id, thumbnail, link_type, file_data } = body
+    if (url && !isHttpUrl(url)) {
+      return NextResponse.json({ error: "Links must start with http:// or https://" }, { status: 400 })
+    }
 
     const result = await sql`
       INSERT INTO user_links (user_id, title, url, description, position, folder_id, thumbnail, link_type, file_data)
@@ -56,6 +60,9 @@ export async function PUT(request: NextRequest) {
 
     const body = await request.json()
     const { id, title, url, description, folder_id, thumbnail } = body
+    if (url && !isHttpUrl(url)) {
+      return NextResponse.json({ error: "Links must start with http:// or https://" }, { status: 400 })
+    }
 
     const result = await sql`
       UPDATE user_links 

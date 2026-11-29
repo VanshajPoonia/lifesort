@@ -6,6 +6,7 @@ import Image from "next/image"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { isHttpUrl } from "@/lib/web-url"
 import { 
   Folder, 
   ExternalLink, 
@@ -100,7 +101,7 @@ export default function SharePage() {
       a.href = link.file_data
       a.download = link.title || "download"
       a.click()
-    } else if (link.url) {
+    } else if (isHttpUrl(link.url)) {
       window.open(link.url, "_blank")
     }
   }
@@ -195,12 +196,14 @@ export default function SharePage() {
                   {singleLink.description && (
                     <p className="text-muted-foreground">{singleLink.description}</p>
                   )}
-                  <Button asChild className="w-full">
-                    <a href={singleLink.url} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="mr-2 h-4 w-4" />
-                      Open Link
-                    </a>
-                  </Button>
+                  {isHttpUrl(singleLink.url) && (
+                    <Button asChild className="w-full">
+                      <a href={singleLink.url} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="mr-2 h-4 w-4" />
+                        Open Link
+                      </a>
+                    </Button>
+                  )}
                 </div>
               )}
             </CardContent>
@@ -293,7 +296,7 @@ export default function SharePage() {
                         {link.description}
                       </p>
                     )}
-                    {link.url && link.link_type !== "image" && (
+                    {isHttpUrl(link.url) && link.link_type !== "image" && (
                       <Button variant="outline" size="sm" asChild className="mt-3 w-full bg-transparent">
                         <a href={link.url} target="_blank" rel="noopener noreferrer">
                           <ExternalLink className="mr-2 h-3 w-3" />

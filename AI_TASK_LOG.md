@@ -27,6 +27,7 @@ Current verification state (2026-11-24, after timed reminders):
 - **Link previews:** `/api/url-preview` now needs a signed-in session, like the other routes the Library and Wishlist pages call.
 - **Quotes:** `/api/stock-quote` and `/api/investments/background-fetch` now need a signed-in session. The background fetch also accepts the `CRON_SECRET` bearer, as the cron routes do.
 - **Quote requests:** the symbol is URL-encoded when it is sent on to the price service.
+- **Links:** saving a link now needs an http or https address (`lib/web-url.ts` with a test). The shared page only shows an open button for such addresses.
 
 ### 2026-11-29 IST - Launch checklist small fixes
 
