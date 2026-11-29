@@ -28,6 +28,7 @@ Current verification state (2026-11-24, after timed reminders):
 - **404 and error pages:** `app/not-found.tsx` and `app/error.tsx` give plain pages with a way back to Today instead of the framework defaults.
 - **Settings load errors:** the Inbox address and connected apps sections now say when they can't load and offer Try again. Before, a failed load left a spinner or showed "No apps yet". Their buttons also recover when the network drops mid-click.
 - **Debug logs:** removed two leftover `console.log` lines in Settings that printed the profile to the browser console.
+- **Folder delete:** the lookup of a folder's parent now matches on the signed-in person's own folders like the other queries in that route.
 - **Commands run:** none of `npx tsc --noEmit`, `npm run lint`, `npm test` or `npm run build` could run because this checkout has no `node_modules` and installing was not allowed. Changed files were checked for syntax with the TypeScript compiler's transpiler.
 - **Suggested next steps:** run the four commands once dependencies are installed.
 

@@ -100,7 +100,7 @@ export async function DELETE(request: NextRequest) {
     `
 
     // Move subfolders to parent level (or root if no parent)
-    const folder = await sql`SELECT parent_id FROM link_folders WHERE id = ${id}`
+    const folder = await sql`SELECT parent_id FROM link_folders WHERE id = ${id} AND user_id = ${user.id}`
     const parentId = folder[0]?.parent_id || null
     
     await sql`
