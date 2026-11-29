@@ -19,6 +19,14 @@ Current verification state (2026-11-24, after timed reminders):
 
 ## Completed Work
 
+### 2026-11-29 IST - Launch checklist small fixes
+
+- **Agent/tool used:** Claude Code (Sonnet 5.5), at the user's request.
+- **Change:** small screen and copy fixes from a pass over the launch checklist. One bullet per commit below.
+- **Autocomplete:** the sign-in, create-account, forgot and reset password fields, the protected-domain password field and the profile phone field now say what they hold, so password managers and phones fill them.
+- **Commands run:** none of `npx tsc --noEmit`, `npm run lint`, `npm test` or `npm run build` could run because this checkout has no `node_modules` and installing was not allowed. Changed files were checked for syntax with the TypeScript compiler's transpiler.
+- **Suggested next steps:** run the four commands once dependencies are installed.
+
 ### 2026-11-28 IST - Timed reminders back to hourly
 
 - **Agent/tool used:** Claude Code (Opus 5.5), at the user's request.

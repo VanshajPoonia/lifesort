@@ -560,6 +560,7 @@ export default function DomainDetailPage() {
             <CardContent className="space-y-3">
               <Input
                 type="password"
+                autoComplete="current-password"
                 value={reauthPassword}
                 onChange={(event) => setReauthPassword(event.target.value)}
                 onKeyDown={(event) => event.key === "Enter" && verifyReauth()}

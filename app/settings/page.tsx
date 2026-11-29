@@ -437,6 +437,7 @@ export default function SettingsPage() {
                   <Input
                     id="phone"
                     type="tel"
+                    autoComplete="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
                     placeholder="+1 234 567 8900"
