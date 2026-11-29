@@ -41,7 +41,7 @@ export async function GET(request: Request) {
 
     if (type === "crypto") {
       // Crypto quote
-      url = `https://www.alphavantage.co/query?function=CURRENCY_EXCHANGE_RATE&from_currency=${symbol}&to_currency=USD&apikey=${ALPHA_VANTAGE_API_KEY}`
+      url = `https://www.alphavantage.co/query?function=CURRENCY_EXCHANGE_RATE&from_currency=${encodeURIComponent(symbol)}&to_currency=USD&apikey=${ALPHA_VANTAGE_API_KEY}`
       const response = await fetch(url)
       const result = await response.json()
 
@@ -64,7 +64,7 @@ export async function GET(request: Request) {
     } else if (type === "forex") {
       // Forex quote (e.g., USD to INR)
       const [from, to] = symbol.split("/")
-      url = `https://www.alphavantage.co/query?function=CURRENCY_EXCHANGE_RATE&from_currency=${from}&to_currency=${to}&apikey=${ALPHA_VANTAGE_API_KEY}`
+      url = `https://www.alphavantage.co/query?function=CURRENCY_EXCHANGE_RATE&from_currency=${encodeURIComponent(from)}&to_currency=${encodeURIComponent(to)}&apikey=${ALPHA_VANTAGE_API_KEY}`
       const response = await fetch(url)
       const result = await response.json()
 
@@ -86,7 +86,7 @@ export async function GET(request: Request) {
       }
     } else {
       // Stock/ETF quote
-      url = `https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=${symbol}&apikey=${ALPHA_VANTAGE_API_KEY}`
+      url = `https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=${encodeURIComponent(symbol)}&apikey=${ALPHA_VANTAGE_API_KEY}`
       const response = await fetch(url)
       const result = await response.json()
 

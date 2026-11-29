@@ -71,9 +71,9 @@ export async function POST(request: Request) {
         let url: string
         
         if (isCrypto) {
-          url = `https://www.alphavantage.co/query?function=CURRENCY_EXCHANGE_RATE&from_currency=${investment.symbol}&to_currency=USD&apikey=${ALPHA_VANTAGE_API_KEY}`
+          url = `https://www.alphavantage.co/query?function=CURRENCY_EXCHANGE_RATE&from_currency=${encodeURIComponent(investment.symbol)}&to_currency=USD&apikey=${ALPHA_VANTAGE_API_KEY}`
         } else {
-          url = `https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=${investment.symbol}&apikey=${ALPHA_VANTAGE_API_KEY}`
+          url = `https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=${encodeURIComponent(investment.symbol)}&apikey=${ALPHA_VANTAGE_API_KEY}`
         }
 
         const response = await fetch(url)

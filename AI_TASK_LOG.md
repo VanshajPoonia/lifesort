@@ -26,6 +26,7 @@ Current verification state (2026-11-24, after timed reminders):
 - **Link previews:** the address checks cover more IPv6 forms. New `lib/safe-fetch.test.ts`.
 - **Link previews:** `/api/url-preview` now needs a signed-in session, like the other routes the Library and Wishlist pages call.
 - **Quotes:** `/api/stock-quote` and `/api/investments/background-fetch` now need a signed-in session. The background fetch also accepts the `CRON_SECRET` bearer, as the cron routes do.
+- **Quote requests:** the symbol is URL-encoded when it is sent on to the price service.
 
 ### 2026-11-29 IST - Launch checklist small fixes
 
