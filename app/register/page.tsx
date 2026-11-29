@@ -5,6 +5,7 @@ import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useAuth } from '@/components/auth-provider'
+import { friendlyFormError } from '@/lib/form-errors'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -60,7 +61,7 @@ export default function RegisterPage() {
     try {
       await register(email, password, name)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to create account')
+      setError(friendlyFormError(err, 'Failed to create account'))
     } finally {
       setLoading(false)
     }

@@ -6,6 +6,7 @@ import { useState, useEffect, Suspense } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { friendlyFormError } from "@/lib/form-errors"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -77,7 +78,7 @@ function ResetPasswordContent() {
 
       setSuccess(true)
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong")
+      setError(friendlyFormError(err, "Something went wrong"))
     } finally {
       setIsLoading(false)
     }
