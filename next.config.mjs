@@ -12,6 +12,24 @@ const nextConfig = {
     // hook rules) aren't cleared yet -- see AI_TASK_LOG.md / AI_CHECKLIST.md.
     ignoreDuringBuilds: true,
   },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+      {
+        source: "/oauth/authorize",
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+        ],
+      },
+    ]
+  },
   async redirects() {
     return [
       { source: "/today", destination: "/", permanent: false },
