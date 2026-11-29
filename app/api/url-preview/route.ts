@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from "next/server"
+import { getUserFromSession } from "@/lib/auth"
 import { safeFetch, SafeFetchError } from "@/lib/safe-fetch"
 
 export async function POST(request: NextRequest) {
   try {
+    const user = await getUserFromSession()
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+    }
+
     const { url } = await request.json()
 
     if (!url || typeof url !== "string") {

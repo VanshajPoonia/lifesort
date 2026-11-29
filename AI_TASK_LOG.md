@@ -24,6 +24,7 @@ Current verification state (2026-11-24, after timed reminders):
 - **Agent/tool used:** Claude Code (Sonnet 5.5), at the user's request.
 - **Change:** small code fixes from a review pass. One bullet per commit below.
 - **Link previews:** the address checks cover more IPv6 forms. New `lib/safe-fetch.test.ts`.
+- **Link previews:** `/api/url-preview` now needs a signed-in session, like the other routes the Library and Wishlist pages call.
 
 ### 2026-11-29 IST - Launch checklist small fixes
 
