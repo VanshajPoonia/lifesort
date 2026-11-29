@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server"
 
+import { getUserFromSession } from "@/lib/auth"
+
 const ALPHA_VANTAGE_API_KEY = process.env.ALPHA_VANTAGE_API_KEY
 
 interface QuoteData {
@@ -16,6 +18,11 @@ interface QuoteData {
 
 // Get real-time stock quote
 export async function GET(request: Request) {
+  const user = await getUserFromSession()
+  if (!user) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+  }
+
   const { searchParams } = new URL(request.url)
   const symbol = searchParams.get("symbol")
   const type = searchParams.get("type") || "stock" // stock, crypto, forex
@@ -115,6 +122,11 @@ export async function GET(request: Request) {
 
 // Search for symbols
 export async function POST(request: Request) {
+  const user = await getUserFromSession()
+  if (!user) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+  }
+
   const { query } = await request.json()
 
   if (!query) {

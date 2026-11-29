@@ -1,13 +1,27 @@
 import { NextResponse } from "next/server"
+import { timingSafeEqual } from "crypto"
+import { getUserFromSession } from "@/lib/auth"
 import { neon } from "@/lib/neon-client"
 
 const sql = neon(process.env.DATABASE_URL!)
 const DAILY_LIMIT = 25
 const ALPHA_VANTAGE_API_KEY = process.env.ALPHA_VANTAGE_API_KEY
 
+// A signed-in user or a caller holding the cron secret may use this endpoint.
+async function isAllowed(request: Request) {
+  const secret = process.env.CRON_SECRET
+  if (secret) {
+    const expected = Buffer.from(`Bearer ${secret}`)
+    const actual = Buffer.from(request.headers.get("authorization") ?? "")
+    if (actual.length === expected.length && timingSafeEqual(actual, expected)) return true
+  }
+  return Boolean(await getUserFromSession())
+}
+
 // This endpoint can be called by a cron job or manually
 // It fairly distributes API calls among users
-export async function POST() {
+export async function POST(request: Request) {
+  if (!(await isAllowed(request))) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   try {
     // Get today's usage count
     const today = new Date().toISOString().split('T')[0]
@@ -126,7 +140,8 @@ export async function POST() {
 }
 
 // Get API usage stats
-export async function GET() {
+export async function GET(request: Request) {
+  if (!(await isAllowed(request))) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   try {
     const today = new Date().toISOString().split('T')[0]
     const usageResult = await sql`
