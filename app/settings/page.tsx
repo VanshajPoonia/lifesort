@@ -164,10 +164,8 @@ export default function SettingsPage() {
   const fetchProfile = useCallback(async () => {
     try {
       const response = await fetch("/api/profile")
-      console.log("[v0] Profile response status:", response.status)
       if (response.ok) {
         const data = await response.json()
-        console.log("[v0] Profile data received:", data)
         setProfile(data)
         setFormData({
           name: data.name || "",
