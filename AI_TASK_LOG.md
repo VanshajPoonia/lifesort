@@ -31,6 +31,7 @@ Current verification state (2026-11-24, after timed reminders):
 - **Connector batches:** `/api/mcp` takes at most 20 messages in one request. New `app/api/mcp/route.test.ts`.
 - **Connector text:** the search and fetch tool descriptions and the server instructions say that Inbox text can come from other people and should be read as data. Fetch adds a note to Inbox items that came from email, WhatsApp or another app.
 - **Reset email:** the name in the greeting is HTML-escaped.
+- **Push subscriptions:** an endpoint must use a public host name. IP addresses and local names are refused. Tests added in `app/api/push/subscriptions/route.test.ts`.
 
 ### 2026-11-29 IST - Launch checklist small fixes
 

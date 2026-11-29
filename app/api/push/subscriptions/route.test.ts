@@ -44,6 +44,38 @@ describe("POST /api/push/subscriptions", () => {
     expect(sql).not.toHaveBeenCalled()
   })
 
+  it.each([
+    "https://127.0.0.1/push",
+    "https://[::1]/push",
+    "https://169.254.169.254/push",
+    "https://localhost/push",
+    "https://intranet/push",
+    "https://db.internal/push",
+    "https://user:pass@push.example.com/abc",
+  ])("rejects the private or local endpoint %s", async (endpoint) => {
+    getUserFromSession.mockResolvedValue({ id: "user-1" })
+
+    const response = await POST(request("POST", { ...subscription, endpoint }))
+
+    expect(response.status).toBe(400)
+    expect(sql).not.toHaveBeenCalled()
+  })
+
+  it("accepts the endpoints real push services use", async () => {
+    getUserFromSession.mockResolvedValue({ id: "user-1" })
+    sql.mockResolvedValue([])
+
+    for (const endpoint of [
+      "https://fcm.googleapis.com/fcm/send/abc",
+      "https://updates.push.services.mozilla.com/wpush/v2/abc",
+      "https://web.push.apple.com/abc",
+      "https://wns2-par02p.notify.windows.com/w/?token=abc",
+    ]) {
+      const response = await POST(request("POST", { ...subscription, endpoint }))
+      expect(response.status).toBe(200)
+    }
+  })
+
   it("rejects a subscription without keys", async () => {
     getUserFromSession.mockResolvedValue({ id: "user-1" })
 

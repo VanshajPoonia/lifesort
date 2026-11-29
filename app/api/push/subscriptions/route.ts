@@ -6,8 +6,17 @@ import { sql } from "@/lib/db"
 const MAX_ENDPOINT_LENGTH = 2048
 const MAX_KEY_LENGTH = 512
 
+// Real push services sit on public host names. IP addresses and local names are refused.
 function validEndpoint(value: unknown): value is string {
-  return typeof value === "string" && value.length <= MAX_ENDPOINT_LENGTH && value.startsWith("https://")
+  if (typeof value !== "string" || value.length > MAX_ENDPOINT_LENGTH || !value.startsWith("https://")) return false
+  try {
+    const { hostname, username, password } = new URL(value)
+    if (username || password) return false
+    if (hostname.startsWith("[") || /^[0-9.]+$/.test(hostname)) return false
+    return hostname.includes(".") && !/(^|\.)(localhost|local|internal|localdomain)$/.test(hostname)
+  } catch {
+    return false
+  }
 }
 
 function validKey(value: unknown): value is string {
