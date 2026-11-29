@@ -19,6 +19,12 @@ Current verification state (2026-11-24, after timed reminders):
 
 ## Completed Work
 
+### 2026-11-30 IST - Small fixes from a code pass
+
+- **Agent/tool used:** Claude Code (Sonnet 5.5), at the user's request.
+- **Change:** small code fixes from a review pass. One bullet per commit below.
+- **Link previews:** the address checks cover more IPv6 forms. New `lib/safe-fetch.test.ts`.
+
 ### 2026-11-29 IST - Launch checklist small fixes
 
 - **Agent/tool used:** Claude Code (Sonnet 5.5), at the user's request.

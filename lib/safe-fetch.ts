@@ -83,24 +83,32 @@ function isPrivateIpv4(ip: string): boolean {
 }
 
 function isPrivateIpv6(ip: string): boolean {
-  const lower = ip.toLowerCase()
-  // ::1 (loopback)
-  if (lower === "::1") return true
-  // :: (unspecified)
-  if (lower === "::") return true
+  // URL hostnames keep the brackets around an IPv6 literal.
+  const lower = ip.toLowerCase().replace(/^\[|\]$/g, "")
+  // ::ffff:0:0/96 (IPv4-mapped) in dotted or hex form: check the embedded IPv4
+  const dotted = lower.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/)
+  if (dotted) return isPrivateIpv4(dotted[1])
+  const hex = lower.match(/^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/)
+  if (hex) {
+    const high = Number.parseInt(hex[1], 16)
+    const low = Number.parseInt(hex[2], 16)
+    return isPrivateIpv4(`${high >> 8}.${high & 255}.${low >> 8}.${low & 255}`)
+  }
+  // ::/96 covers :: (unspecified), ::1 (loopback) and IPv4-compatible forms
+  if (lower.startsWith("::")) return true
+  // 64:ff9b::/96 (NAT64 can reach private IPv4 behind a gateway)
+  if (lower.startsWith("64:ff9b:")) return true
   // fc00::/7 (unique-local)
   if (lower.startsWith("fc") || lower.startsWith("fd")) return true
-  // fe80::/10 (link-local)
-  if (lower.startsWith("fe8") || lower.startsWith("fe9") || lower.startsWith("fea") || lower.startsWith("feb")) return true
+  // fe80::/10 (link-local) and fec0::/10 (site-local)
+  if (/^fe[89abcdef]/.test(lower)) return true
   // ff00::/8 (multicast)
   if (lower.startsWith("ff")) return true
-  // ::ffff:0:0/96 (IPv4-mapped) — recurse via the embedded IPv4
-  const mapped = lower.match(/^::ffff:([0-9.]+)$/) || lower.match(/^::ffff:[0-9a-f]+:([0-9.]+)$/)
-  if (mapped) return isPrivateIpv4(mapped[1])
   return false
 }
 
-async function assertPublicHost(hostname: string): Promise<void> {
+async function assertPublicHost(rawHostname: string): Promise<void> {
+  const hostname = rawHostname.replace(/^\[|\]$/g, "")
   // Direct IP literal in the hostname
   if (/^[0-9.]+$/.test(hostname)) {
     if (isPrivateIpv4(hostname)) {
