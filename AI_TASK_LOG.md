@@ -30,6 +30,7 @@ Current verification state (2026-11-24, after timed reminders):
 - **Debug logs:** removed two leftover `console.log` lines in Settings that printed the profile to the browser console.
 - **Folder delete:** the lookup of a folder's parent now matches on the signed-in person's own folders like the other queries in that route.
 - **Response headers:** `next.config.mjs` now sends `X-Content-Type-Options: nosniff` and a `Referrer-Policy` on every page, and keeps the connect-an-app page out of frames.
+- **Inbox errors:** Inbox shows the same plain "can't reach LifeSort" text when a load, save, edit or delete can't reach the server.
 - **Commands run:** none of `npx tsc --noEmit`, `npm run lint`, `npm test` or `npm run build` could run because this checkout has no `node_modules` and installing was not allowed. Changed files were checked for syntax with the TypeScript compiler's transpiler.
 - **Suggested next steps:** run the four commands once dependencies are installed.
 

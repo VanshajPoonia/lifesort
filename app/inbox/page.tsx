@@ -50,6 +50,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
+import { friendlyFormError } from "@/lib/form-errors"
 import { Textarea } from "@/components/ui/textarea"
 import { useDictation } from "@/hooks/use-dictation"
 import { useToast } from "@/hooks/use-toast"
@@ -221,7 +222,7 @@ export default function InboxPage() {
         setLifeAreas(Array.isArray(areasData) ? areasData.map((area) => normalizeLifeArea(area)) : [])
       }
     } catch (fetchError) {
-      setError(fetchError instanceof Error ? fetchError.message : "Inbox is unavailable right now.")
+      setError(friendlyFormError(fetchError, "Inbox is unavailable right now."))
       setItems([])
     } finally {
       setLoading(false)
@@ -289,7 +290,7 @@ export default function InboxPage() {
         toast({ title: "Saved to Inbox", description: "Sort it whenever you have a minute." })
       }
     } catch (createError) {
-      setError(createError instanceof Error ? createError.message : "Couldn't save that.")
+      setError(friendlyFormError(createError, "Couldn't save that."))
     } finally {
       setSaving(false)
     }
@@ -312,7 +313,7 @@ export default function InboxPage() {
       if (!response.ok) throw new Error(data?.error || "Failed to update inbox item.")
       await fetchData()
     } catch (updateError) {
-      setError(updateError instanceof Error ? updateError.message : "Failed to update inbox item.")
+      setError(friendlyFormError(updateError, "Failed to update inbox item."))
     } finally {
       setSaving(false)
     }
@@ -332,7 +333,7 @@ export default function InboxPage() {
       if (!response.ok) throw new Error(data?.error || "Failed to delete inbox item.")
       await fetchData()
     } catch (deleteError) {
-      setError(deleteError instanceof Error ? deleteError.message : "Failed to delete inbox item.")
+      setError(friendlyFormError(deleteError, "Failed to delete inbox item."))
     } finally {
       setSaving(false)
     }
