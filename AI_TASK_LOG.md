@@ -25,6 +25,7 @@ Current verification state (2026-11-24, after timed reminders):
 - **Change:** small screen and copy fixes from a pass over the launch checklist. One bullet per commit below.
 - **Autocomplete:** the sign-in, create-account, forgot and reset password fields, the protected-domain password field and the profile phone field now say what they hold, so password managers and phones fill them.
 - **Form errors:** when a sign-in, create-account, forgot or reset form can't reach the server, it now says so in plain words instead of showing the browser's "Failed to fetch". New `lib/form-errors.ts` with a small test.
+- **404 and error pages:** `app/not-found.tsx` and `app/error.tsx` give plain pages with a way back to Today instead of the framework defaults.
 - **Commands run:** none of `npx tsc --noEmit`, `npm run lint`, `npm test` or `npm run build` could run because this checkout has no `node_modules` and installing was not allowed. Changed files were checked for syntax with the TypeScript compiler's transpiler.
 - **Suggested next steps:** run the four commands once dependencies are installed.
 
