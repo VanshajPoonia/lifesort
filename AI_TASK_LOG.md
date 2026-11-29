@@ -28,6 +28,7 @@ Current verification state (2026-11-24, after timed reminders):
 - **Quotes:** `/api/stock-quote` and `/api/investments/background-fetch` now need a signed-in session. The background fetch also accepts the `CRON_SECRET` bearer, as the cron routes do.
 - **Quote requests:** the symbol is URL-encoded when it is sent on to the price service.
 - **Links:** saving a link now needs an http or https address (`lib/web-url.ts` with a test). The shared page only shows an open button for such addresses.
+- **Connector batches:** `/api/mcp` takes at most 20 messages in one request. New `app/api/mcp/route.test.ts`.
 
 ### 2026-11-29 IST - Launch checklist small fixes
 

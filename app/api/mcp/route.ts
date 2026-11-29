@@ -4,6 +4,7 @@ import { userForAccessToken } from "@/lib/oauth-server"
 import { corsHeaders, originOf } from "@/lib/oauth"
 
 const headers = { ...corsHeaders, "Cache-Control": "no-store" }
+const MAX_BATCH = 20
 
 function unauthorized(request: Request) {
   const metadata = `${originOf(request)}/.well-known/oauth-protected-resource`
@@ -35,6 +36,9 @@ export async function POST(request: Request) {
     }
   }
   const messages = Array.isArray(body) ? body : [body]
+  if (messages.length > MAX_BATCH) {
+    return Response.json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: `Send at most ${MAX_BATCH} messages at a time.` } }, { status: 400, headers })
+  }
   const replies = []
   for (const message of messages) {
     const reply = await handleMcpMessage(message, CONNECTOR_TOOLS, run)
