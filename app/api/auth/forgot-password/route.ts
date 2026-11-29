@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { neon } from "@/lib/neon-client"
 import { Resend } from "resend"
 import crypto from "crypto"
+import { escapeHtml } from "@/lib/rich-text"
 
 const sql = neon(process.env.DATABASE_URL!)
 const resend = new Resend(process.env.RESEND_API_KEY)
@@ -68,7 +69,7 @@ export async function POST(request: Request) {
               <p style="color: rgba(255,255,255,0.9); margin: 10px 0 0 0;">Password Reset Request</p>
             </div>
             <div style="padding: 30px;">
-              <p style="color: #333; font-size: 16px; line-height: 1.6;">Hi ${user.name || "there"},</p>
+              <p style="color: #333; font-size: 16px; line-height: 1.6;">Hi ${escapeHtml(user.name || "there")},</p>
               <p style="color: #666; font-size: 16px; line-height: 1.6;">
                 We received a request to reset your password. Click the button below to create a new password:
               </p>
