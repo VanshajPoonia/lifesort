@@ -48,8 +48,8 @@ export type GoogleEventRaw = {
   extendedProperties?: { private?: Record<string, string> }
 }
 
-// Built from the request's own host: NEXT_PUBLIC_APP_URL points at a domain that
-// currently returns 404, and the token exchange must repeat the exact same address.
+// Built from the request's own host, since the app serves more than one domain
+// and the token exchange must repeat the exact same address.
 export function googleRedirectUri(request: Request) {
   return `${requestOrigin(request)}/api/calendar/google/callback`
 }

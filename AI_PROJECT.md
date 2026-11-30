@@ -115,7 +115,7 @@ Auth is custom and stored in the database:
 Known inconsistency:
 
 - Fixed long ago: `app/api/calendar/sync/route.ts` uses `getUserFromSession` like every other route.
-- Fixed 2026-11-18: the Google redirect address came from `NEXT_PUBLIC_APP_URL` (`lifesort.kreativvantage.com`, which returns 404). It now comes from the request's own host.
+- Fixed 2026-11-18: the Google redirect address came from `NEXT_PUBLIC_APP_URL` (`lifesort.kreativvantage.com`, which returned 404 until Nov 30). It now comes from the request's own host.
 
 ## Database Setup
 

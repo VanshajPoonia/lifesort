@@ -147,7 +147,7 @@ You declined test accounts after Stage 2, so most checks since then avoided writ
 | WhatsApp capture (optional) | The Meta steps in [WhatsApp capture setup](#whatsapp-capture-setup) |
 | Notion import | Your Notion export format, or a Notion connection |
 | Shared household | A decision on who can see what |
-| lifesort.kreativvantage.com | Fix the Cloudflare DNS setting (it returns a 404) |
+| lifesort.kreativvantage.com | Fixed Nov 30: the Cloudflare record pointed at the R2 bucket. It now CNAMEs to Vercel, with a cert to Feb 2027 |
 
 ### Database changes
 
