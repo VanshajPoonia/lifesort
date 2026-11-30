@@ -111,7 +111,7 @@ export default function RegisterPage() {
 
         {/* Subtitle */}
         <p className="animate-in mt-6 text-lg text-muted-foreground text-center max-w-xl">
-          Join thousands who use LifeSort to stay organized, focused, and on track.
+          LifeSort helps you stay organized, focused, and on track.
           <br className="hidden sm:block" />
           Free to start. No credit card required.
         </p>
