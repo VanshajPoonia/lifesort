@@ -257,6 +257,7 @@ Observed env var names include:
 - `ALPHA_VANTAGE_API_KEY`
 - `GROQ_API_KEY`
 - `GEMINI_API_KEY`
+- `AI_GLOBAL_DAILY_LIMIT` (optional): AI calls allowed per day across all users. Default 500 in `lib/ai-usage.ts`. Not set anywhere on 2026-12-10.
 - `OAUTH_TOKEN_ENCRYPTION_KEY`
 - `LIVEBLOCKS_SECRET_KEY`
 - `R2_ENDPOINT`, `R2_BUCKET_NAME`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` — Cloudflare R2 (S3-compatible), used by `lib/r2.ts` / `app/api/attachments/*` for the generic attachments feature. Bucket must stay private (no Custom Domain, no Public Development URL) — all access is via short-lived presigned URLs. In `.env.local` and, as checked on 2026-11-18, in Vercel for Production and Preview. The token was exposed in a 2026-07 chat and should be rotated (steps in `STATUS.md`); browser uploads also need a CORS rule on the bucket. Photo to Vault uploads through the same route.

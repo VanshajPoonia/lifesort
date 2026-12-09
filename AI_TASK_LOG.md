@@ -19,6 +19,17 @@ Current verification state (2026-11-24, after timed reminders):
 
 ## Completed Work
 
+### 2026-12-10 IST - Global daily AI cap
+
+- **Agent/tool used:** Claude Code (Opus 5.5), from the user's request to protect the sites from bot spam that could raise usage.
+- **Change:** `checkAiUsageLimit` in `lib/ai-usage.ts` now also counts today's AI calls across all users. At 500 (or `AI_GLOBAL_DAILY_LIMIT`) every AI route answers with its usual daily-limit 429 until midnight UTC. Before, every limit was per user, so many sign-ups could each spend their own allowance. The global count only runs when the user is under their own limit.
+- **Files:** `lib/ai-usage.ts`, new `lib/ai-usage.test.ts`, `AI_CHECKLIST.md`, `AI_TASK_LOG.md`.
+- **Why 500:** production logged zero AI calls in the 30 days to 2026-12-10, so this is far above real use and only stops a runaway.
+- **Also done outside the repo:** Vercel firewall rules staged on `v0-calendar-app-sb` (register 5, sign-in 20, password reset 10 per IP per 10 minutes, Bot Protection on log). They go live when the user publishes them.
+- **Commands:** `vitest run lib/ai-usage.test.ts` failed before the change (global cap test), then `vitest run` passed 554 of 554. `npx tsc --noEmit` exit 0. `npm run build` exit 0.
+- **Known limits:** the counter still allows everything when `ai_usage_events` is missing. Sign-up has no captcha or email check yet.
+- **Next:** consider Turnstile on `/register` once someone can check it on a real phone. Raise `AI_GLOBAL_DAILY_LIMIT` if real use grows near 500 a day.
+
 ### 2026-11-30 IST - Small fixes from a code pass
 
 - **Agent/tool used:** Claude Code (Sonnet 5.5), at the user's request.

@@ -36,6 +36,14 @@ const DAILY_LIMITS: Record<AiUsageRoute, number> = {
 
 const COUNTED_STATUSES: AiUsageStatus[] = ["accepted", "success", "provider_error"]
 
+// Ceiling on AI calls across all users per day, so a farm of new accounts can't run up the bill.
+const DEFAULT_GLOBAL_DAILY_LIMIT = 500
+
+function globalDailyLimit() {
+  const fromEnv = Number(process.env.AI_GLOBAL_DAILY_LIMIT)
+  return Number.isFinite(fromEnv) && fromEnv > 0 ? fromEnv : DEFAULT_GLOBAL_DAILY_LIMIT
+}
+
 interface AiUsageLimitResult {
   allowed: boolean
   limit: number
@@ -82,12 +90,27 @@ export async function checkAiUsageLimit(userId: string, route: AiUsageRoute): Pr
         AND created_at < CURRENT_DATE + INTERVAL '1 day'
     `
     const used = Number(result[0]?.used ?? 0)
+    if (used >= limit) {
+      return { allowed: false, limit, used, remaining: 0 }
+    }
+
+    const total = await sql`
+      SELECT COUNT(*)::int AS used
+      FROM ai_usage_events
+      WHERE status = ANY(${COUNTED_STATUSES})
+        AND created_at >= CURRENT_DATE
+        AND created_at < CURRENT_DATE + INTERVAL '1 day'
+    `
+    if (Number(total[0]?.used ?? 0) >= globalDailyLimit()) {
+      console.warn("[ai-usage] global daily AI limit reached; AI is paused for everyone until midnight UTC")
+      return { allowed: false, limit, used, remaining: 0 }
+    }
 
     return {
-      allowed: used < limit,
+      allowed: true,
       limit,
       used,
-      remaining: Math.max(0, limit - used),
+      remaining: limit - used,
     }
   } catch (error) {
     if (isMissingUsageTable(error)) {
