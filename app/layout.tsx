@@ -8,10 +8,12 @@ import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register"
 import { SubscriptionChecker } from "@/components/subscription-checker"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
+import { SITE_URL } from "@/lib/site-url"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "LifeSort - Organize Your Life",
   description: "A comprehensive life management platform for goals, tasks, investments, and personal growth",
   manifest: "/manifest.json",

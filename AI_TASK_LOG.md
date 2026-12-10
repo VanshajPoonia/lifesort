@@ -19,6 +19,15 @@ Current verification state (2026-11-24, after timed reminders):
 
 ## Completed Work
 
+### 2026-12-11 IST - robots.txt, sitemap and canonicals for Search Console
+
+- **Agent/tool used:** Claude Code (Opus 5.5). The user added the products to Google Search Console and asked to fix the gaps it showed.
+- **Why:** Search Console had `lifesort.kreativvantage.com` as not indexed. Its last crawl (Oct 19, 2026) got the old Cloudflare 404. The site had no robots.txt, no sitemap and no canonical, and `lifesort.vercel.app` serves the same pages.
+- **Change:** `app/robots.ts` allows everything but `/api/` and points at the sitemap. `app/sitemap.ts` lists `/login` and `/register`, the only signed-out pages ("/" sends signed-out visitors to /login). `lib/site-url.ts` reads `NEXT_PUBLIC_APP_URL` like the other routes, falling back to the public host. `metadataBase` in the root layout plus small `login` and `register` layouts give those two pages a canonical on `lifesort.kreativvantage.com`. There's no root canonical, because it would also land on the public share pages.
+- **Files:** `lib/site-url.ts`, `app/robots.ts`, `app/sitemap.ts`, `app/layout.tsx`, `app/login/layout.tsx`, `app/register/layout.tsx`, `AI_TASK_LOG.md`.
+- **Commands:** `npx tsc --noEmit` exit 0. `eslint` on the changed files: clean. `npm run build` exit 0, with `/robots.txt` and `/sitemap.xml` as static routes and the canonical in the built `/login` HTML. Tests not run, since no tested code changed.
+- **Next:** after the deploy, submit the sitemap and request indexing in Search Console (property `lifesort.kreativvantage.com`).
+
 ### 2026-12-10 IST - AI fails closed and replies are capped
 
 - **Agent/tool used:** Claude Code (Opus 5.5), follow-up to the global AI cap below.
@@ -430,7 +439,7 @@ Current verification state (2026-11-24, after timed reminders):
 ## Active Bugs / Issues
 
 - No known code bugs beyond the small ones in the 2026-11-11 22:00 entry. Habit saving was broken until 2026-11-11 (fixed in that entry).
-- `lifesort.kreativvantage.com` returns a Cloudflare 404 for every path (seen 2026-11-11). Production itself works at `lifesort.vercel.app`. Needs a DNS or Cloudflare fix by the user.
+- Fixed by 2026-12-11: `lifesort.kreativvantage.com` used to return a Cloudflare 404 (seen 2026-11-11). It serves the app now.
 - Attachments and Photo to Vault uploads are not confirmed working. The `R2_*` env vars are in Vercel Production and Preview (checked 2026-11-18), but the token was exposed in a past chat and should be rotated, and the bucket needs a CORS rule for browser uploads. Steps in `STATUS.md`.
 - `npm run lint` reports 62 reviewed `react-hooks/set-state-in-effect` findings and exits non-zero. Expected, not a blocker.
 
