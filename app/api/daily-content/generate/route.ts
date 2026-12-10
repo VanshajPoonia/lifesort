@@ -5,7 +5,7 @@ import { NextResponse } from "next/server"
 import { getUserFromSession } from "@/lib/auth"
 import { checkAiUsageLimit, createAiUsageEvent, updateAiUsageEvent } from "@/lib/ai-usage"
 
-import { gemini } from "@/lib/ai-provider"
+import { gemini, AI_MAX_OUTPUT_TOKENS } from "@/lib/ai-provider"
 const DAILY_CONTENT_MODEL = "gemini-3.5-flash"
 const MAX_CATEGORY_LENGTH = 40
 
@@ -170,6 +170,7 @@ Do not include any other text, just the JSON.`
 
     const result = await generateText({
       model: gemini(DAILY_CONTENT_MODEL),
+      maxOutputTokens: AI_MAX_OUTPUT_TOKENS,
       prompt,
       temperature: 0.9,
     })

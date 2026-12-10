@@ -1,7 +1,7 @@
 import { generateText, Output } from "ai"
 import { NextResponse } from "next/server"
 
-import { gemini, GEMINI_FLASH_MODEL } from "@/lib/ai-provider"
+import { gemini, GEMINI_FLASH_MODEL, AI_MAX_OUTPUT_TOKENS } from "@/lib/ai-provider"
 import { getUserFromSession } from "@/lib/auth"
 import { checkAiUsageLimit, createAiUsageEvent, updateAiUsageEvent } from "@/lib/ai-usage"
 import { buildKitDraftPrompt, isPlausibleToday, kitDescriptionSchema, kitDraftSchema } from "@/lib/life-kit-input"
@@ -35,6 +35,7 @@ export async function POST(request: Request) {
   try {
     const result = await generateText({
       model: gemini(GEMINI_FLASH_MODEL),
+      maxOutputTokens: AI_MAX_OUTPUT_TOKENS,
       output: Output.object({ schema: kitDraftSchema }),
       // Minimal thinking roughly halved the wait with no visible loss in quality.
       providerOptions: { google: { thinkingConfig: { thinkingLevel: "minimal" } } },

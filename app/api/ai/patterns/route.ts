@@ -2,7 +2,7 @@ import { generateText, Output } from "ai"
 import { NextResponse } from "next/server"
 import { z } from "zod"
 
-import { gemini, GEMINI_FLASH_MODEL } from "@/lib/ai-provider"
+import { gemini, GEMINI_FLASH_MODEL, AI_MAX_OUTPUT_TOKENS } from "@/lib/ai-provider"
 import { getUserFromSession } from "@/lib/auth"
 import { checkAiUsageLimit, createAiUsageEvent, updateAiUsageEvent } from "@/lib/ai-usage"
 import { isPlausibleToday } from "@/lib/life-kit-input"
@@ -50,6 +50,7 @@ export async function POST(request: Request) {
   try {
     const result = await generateText({
       model: gemini(GEMINI_FLASH_MODEL),
+      maxOutputTokens: AI_MAX_OUTPUT_TOKENS,
       output: Output.object({ schema: explanationSchema }),
       providerOptions: { google: { thinkingConfig: { thinkingLevel: "minimal" } } },
       prompt: `These are things a personal planner noticed about someone's last few weeks:

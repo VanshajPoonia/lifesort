@@ -19,6 +19,15 @@ Current verification state (2026-11-24, after timed reminders):
 
 ## Completed Work
 
+### 2026-12-10 IST - AI fails closed and replies are capped
+
+- **Agent/tool used:** Claude Code (Opus 5.5), follow-up to the global AI cap below.
+- **Change:** `checkAiUsageLimit` now blocks AI when `ai_usage_events` is missing instead of letting every call through. Every Gemini call (12 routes) now passes `maxOutputTokens: AI_MAX_OUTPUT_TOKENS` (8192, thinking included) from `lib/ai-provider.ts`. Groq screenshot parsing already had `max_tokens: 4000`.
+- **Files:** `lib/ai-usage.ts`, `lib/ai-usage.test.ts`, `lib/ai-provider.ts`, the 12 Gemini routes under `app/api`.
+- **Why 8192:** Gemini 3.5 Flash can return about 65k tokens by default. 8192 is far above any feature's normal reply, so it only stops a runaway.
+- **Commands:** the new missing-table test failed before the change, then `vitest run` passed 555 of 555. `tsc --noEmit` exit 0. `next build` exit 0.
+- **Next:** if a structured reply (kit draft, template builder) ever fails with a truncated object, raise the cap for that route.
+
 ### 2026-12-10 IST - Global daily AI cap
 
 - **Agent/tool used:** Claude Code (Opus 5.5), from the user's request to protect the sites from bot spam that could raise usage.
@@ -27,7 +36,7 @@ Current verification state (2026-11-24, after timed reminders):
 - **Why 500:** production logged zero AI calls in the 30 days to 2026-12-10, so this is far above real use and only stops a runaway.
 - **Also done outside the repo:** Vercel firewall rules staged on `v0-calendar-app-sb` (register 5, sign-in 20, password reset 10 per IP per 10 minutes, Bot Protection on log). They go live when the user publishes them.
 - **Commands:** `vitest run lib/ai-usage.test.ts` failed before the change (global cap test), then `vitest run` passed 554 of 554. `npx tsc --noEmit` exit 0. `npm run build` exit 0.
-- **Known limits:** the counter still allows everything when `ai_usage_events` is missing. Sign-up has no captcha or email check yet.
+- **Known limits:** sign-up has no captcha or email check yet. (The missing-table gap was closed in the entry above.)
 - **Next:** consider Turnstile on `/register` once someone can check it on a real phone. Raise `AI_GLOBAL_DAILY_LIMIT` if real use grows near 500 a day.
 
 ### 2026-11-30 IST - Small fixes from a code pass

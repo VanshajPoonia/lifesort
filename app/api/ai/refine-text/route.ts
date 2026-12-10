@@ -5,7 +5,7 @@ import { z } from "zod"
 import { checkAiUsageLimit, createAiUsageEvent, updateAiUsageEvent } from "@/lib/ai-usage"
 import { getUserFromSession } from "@/lib/auth"
 
-import { gemini } from "@/lib/ai-provider"
+import { gemini, AI_MAX_OUTPUT_TOKENS } from "@/lib/ai-provider"
 const REFINE_MODEL = "gemini-3.5-flash"
 
 
@@ -110,6 +110,7 @@ export async function POST(request: Request) {
   try {
     const { text } = await generateText({
       model: gemini(REFINE_MODEL),
+      maxOutputTokens: AI_MAX_OUTPUT_TOKENS,
       prompt: buildPrompt(parsed.data),
     })
 

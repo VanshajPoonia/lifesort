@@ -5,7 +5,7 @@ import { checkAiUsageLimit, createAiUsageEvent, updateAiUsageEvent } from "@/lib
 import { getUserFromSession } from "@/lib/auth"
 import { getLifeScoreData, type LifeScoreData } from "@/lib/life-score"
 
-import { gemini } from "@/lib/ai-provider"
+import { gemini, AI_MAX_OUTPUT_TOKENS } from "@/lib/ai-provider"
 const LIFE_SCORE_MODEL = "gemini-3.5-flash"
 
 
@@ -134,6 +134,7 @@ export async function POST() {
   try {
     const { text } = await generateText({
       model: gemini(LIFE_SCORE_MODEL),
+      maxOutputTokens: AI_MAX_OUTPUT_TOKENS,
       prompt: buildPrompt(lifeScore),
       temperature: 0.25,
     })

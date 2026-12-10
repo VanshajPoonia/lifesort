@@ -14,7 +14,7 @@ import {
   getLifeSortCoachContext,
   normalizeCoachContextMode,
 } from "@/lib/lifesort-coach-context"
-import { gemini } from "@/lib/ai-provider"
+import { gemini, AI_MAX_OUTPUT_TOKENS } from "@/lib/ai-provider"
 
 export const maxDuration = 60
 
@@ -188,6 +188,7 @@ export async function POST(req: Request) {
 
     const result = streamText({
       model: gemini(selectedModel.id),
+      maxOutputTokens: AI_MAX_OUTPUT_TOKENS,
       system: `${SYSTEM_PROMPT}
 
 Visible Personal Operating Rules and Preferences:

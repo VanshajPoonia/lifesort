@@ -4,7 +4,7 @@ import { getUserFromSession } from "@/lib/auth"
 import { checkAiUsageLimit, createAiUsageEvent, updateAiUsageEvent } from "@/lib/ai-usage"
 import { getPersonalRulesContext } from "@/lib/personal-rules"
 
-import { gemini } from "@/lib/ai-provider"
+import { gemini, AI_MAX_OUTPUT_TOKENS } from "@/lib/ai-provider"
 const WEEKLY_SUMMARY_MODEL = "gemini-3.5-flash"
 
 
@@ -191,6 +191,7 @@ export async function POST(req: Request) {
 
     const { text } = await generateText({
       model: gemini(WEEKLY_SUMMARY_MODEL),
+      maxOutputTokens: AI_MAX_OUTPUT_TOKENS,
       prompt,
     })
 

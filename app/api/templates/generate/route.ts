@@ -10,7 +10,7 @@ import {
   templatePromptSchema,
   TEMPLATE_BUILDER_MODEL,
 } from "@/lib/template-builder"
-import { gemini } from "@/lib/ai-provider"
+import { gemini, AI_MAX_OUTPUT_TOKENS } from "@/lib/ai-provider"
 
 export async function POST(request: Request) {
   const user = await getUserFromSession()
@@ -59,6 +59,7 @@ export async function POST(request: Request) {
   try {
     const result = await generateText({
       model: gemini(TEMPLATE_BUILDER_MODEL),
+      maxOutputTokens: AI_MAX_OUTPUT_TOKENS,
       output: Output.object({ schema: generatedTemplateSchema }),
       prompt: buildTemplateBuilderPrompt(parsed.data.prompt),
     })
