@@ -114,8 +114,9 @@ export async function checkAiUsageLimit(userId: string, route: AiUsageRoute): Pr
     }
   } catch (error) {
     if (isMissingUsageTable(error)) {
-      console.warn("[ai-usage] ai_usage_events table is missing; usage limits are disabled until migration runs.")
-      return { allowed: true, limit, used: 0, remaining: limit, disabled: true }
+      // Without the table nothing can be counted, so AI stays off rather than running uncapped.
+      console.warn("[ai-usage] ai_usage_events table is missing; AI is off until the migration runs.")
+      return { allowed: false, limit, used: 0, remaining: 0, disabled: true }
     }
     throw error
   }

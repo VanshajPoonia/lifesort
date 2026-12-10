@@ -46,4 +46,11 @@ describe("checkAiUsageLimit", () => {
     expect(result.allowed).toBe(false)
     expect(sql).toHaveBeenCalledTimes(1)
   })
+
+  it("blocks AI when the usage table is missing, since nothing could be counted", async () => {
+    sql.mockRejectedValueOnce(Object.assign(new Error('relation "ai_usage_events" does not exist'), { code: "42P01" }))
+    const result = await checkAiUsageLimit("user-1", "chat")
+    expect(result.allowed).toBe(false)
+    expect(result.disabled).toBe(true)
+  })
 })
