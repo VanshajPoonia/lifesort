@@ -231,9 +231,9 @@ async function getToday(userId: string, date: string): Promise<ToolResult> {
   ])
   return json({
     date,
-    tasks: tasks.map((row: Row) => ({ id: `task:${row.id}`, ...row })),
-    needs_a_decision: pastDue.map((row: Row) => ({ id: `task:${row.id}`, ...row })),
-    events: events.map((row: Row) => ({ id: `event:${row.id}`, ...row })),
+    tasks: tasks.map((row: Row) => ({ ...row, id: `task:${row.id}` })),
+    needs_a_decision: pastDue.map((row: Row) => ({ ...row, id: `task:${row.id}` })),
+    events: events.map((row: Row) => ({ ...row, id: `event:${row.id}` })),
     inbox_to_sort: Number(inbox[0]?.n ?? 0),
   })
 }
@@ -252,7 +252,7 @@ async function listTasks(userId: string, input: z.infer<typeof schemas.list_task
     ORDER BY t.due_date NULLS LAST, t.updated_at DESC
     LIMIT ${limit}
   `
-  return json({ tasks: rows.map((row: Row) => ({ id: `task:${row.id}`, ...row })) })
+  return json({ tasks: rows.map((row: Row) => ({ ...row, id: `task:${row.id}` })) })
 }
 
 async function addToInbox(userId: string, text: string): Promise<ToolResult> {
