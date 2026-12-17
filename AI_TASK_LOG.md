@@ -26,7 +26,8 @@ Current verification state (2026-11-24, after timed reminders):
 - **Change:**
   - Step 1: `/login` and `/register` get their own title and description, built from the text already on those pages.
   - Step 2: `lib/structured-data.ts` and the `/login` layout add WebApplication JSON-LD (no offers, rating or publisher).
-- **Files:** `app/login/layout.tsx`, `app/register/layout.tsx`, `lib/structured-data.ts`, `AI_TASK_LOG.md`.
+  - Step 3: `app/share/[token]/layout.tsx` adds noindex and nofollow to shared folder pages. No API or access change.
+- **Files:** `app/login/layout.tsx`, `app/register/layout.tsx`, `lib/structured-data.ts`, `app/share/[token]/layout.tsx`, `AI_TASK_LOG.md`.
 - **Commands:** `npx tsc --noEmit` exit 0.
 - **Next:** after the deploy, submit the sitemap in Bing Webmaster and ping IndexNow.
 
