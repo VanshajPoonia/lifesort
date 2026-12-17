@@ -27,7 +27,8 @@ Current verification state (2026-11-24, after timed reminders):
   - Step 1: `/login` and `/register` get their own title and description, built from the text already on those pages.
   - Step 2: `lib/structured-data.ts` and the `/login` layout add WebApplication JSON-LD (no offers, rating or publisher).
   - Step 3: `app/share/[token]/layout.tsx` adds noindex and nofollow to shared folder pages. No API or access change.
-- **Files:** `app/login/layout.tsx`, `app/register/layout.tsx`, `lib/structured-data.ts`, `app/share/[token]/layout.tsx`, `AI_TASK_LOG.md`.
+  - Step 4: `public/llms.txt` and the IndexNow key file `public/7a3a0e00f83eabfc5e2342b0516c1711.txt`. `public/sw.js` only handles navigations and `/_next/static/`, so it leaves them alone.
+- **Files:** `app/login/layout.tsx`, `app/register/layout.tsx`, `lib/structured-data.ts`, `app/share/[token]/layout.tsx`, `public/llms.txt`, `public/7a3a0e00f83eabfc5e2342b0516c1711.txt`, `AI_TASK_LOG.md`.
 - **Commands:** `npx tsc --noEmit` exit 0.
 - **Next:** after the deploy, submit the sitemap in Bing Webmaster and ping IndexNow.
 

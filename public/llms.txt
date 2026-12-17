@@ -1,0 +1,12 @@
+# LifeSort
+
+> LifeSort brings clarity to your everyday chaos. Track goals, manage finances, organize tasks and build better habits in one place.
+
+- Plan your day, capture anything, and keep life sorted.
+- Goals, finance, calendar and an AI assistant.
+- Free to start. No credit card required.
+
+## Pages
+
+- [Sign in](https://lifesort.kreativvantage.com/login)
+- [Create an account](https://lifesort.kreativvantage.com/register)
