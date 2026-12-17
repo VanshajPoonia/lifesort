@@ -25,7 +25,8 @@ Current verification state (2026-11-24, after timed reminders):
 - **Why:** `/login` and `/register` shared the root title and a short description, had no structured data, no llms.txt and no IndexNow key file, and shared folder pages had no noindex.
 - **Change:**
   - Step 1: `/login` and `/register` get their own title and description, built from the text already on those pages.
-- **Files:** `app/login/layout.tsx`, `app/register/layout.tsx`, `AI_TASK_LOG.md`.
+  - Step 2: `lib/structured-data.ts` and the `/login` layout add WebApplication JSON-LD (no offers, rating or publisher).
+- **Files:** `app/login/layout.tsx`, `app/register/layout.tsx`, `lib/structured-data.ts`, `AI_TASK_LOG.md`.
 - **Commands:** `npx tsc --noEmit` exit 0.
 - **Next:** after the deploy, submit the sitemap in Bing Webmaster and ping IndexNow.
 
