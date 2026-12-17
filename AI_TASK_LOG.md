@@ -19,6 +19,16 @@ Current verification state (2026-11-24, after timed reminders):
 
 ## Completed Work
 
+### 2026-12-17 IST - SEO and AI search pass
+
+- **Agent/tool used:** Claude Code (Sonnet 5.5), building the plan in `reports/seo/plans/lifesort.md` on branch `seo-pass`.
+- **Why:** `/login` and `/register` shared the root title and a short description, had no structured data, no llms.txt and no IndexNow key file, and shared folder pages had no noindex.
+- **Change:**
+  - Step 1: `/login` and `/register` get their own title and description, built from the text already on those pages.
+- **Files:** `app/login/layout.tsx`, `app/register/layout.tsx`, `AI_TASK_LOG.md`.
+- **Commands:** `npx tsc --noEmit` exit 0.
+- **Next:** after the deploy, submit the sitemap in Bing Webmaster and ping IndexNow.
+
 ### 2026-12-11 IST - robots.txt, sitemap and canonicals for Search Console
 
 - **Agent/tool used:** Claude Code (Opus 5.5). The user added the products to Google Search Console and asked to fix the gaps it showed.
